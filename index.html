@@ -1432,6 +1432,58 @@
             line-height: 1.4;
         }
 
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-blue);
+            border: 2px solid var(--accent-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent-yellow);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .back-to-top svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--accent-yellow);
+            transition: fill 0.3s ease;
+        }
+
+        .back-to-top:hover svg {
+            fill: var(--primary-blue);
+        }
+
+        @media (max-width: 480px) {
+            .back-to-top {
+                bottom: 85px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
         /* WhatsApp Floating Button */
         .whatsapp-float {
             position: fixed;
@@ -2286,6 +2338,13 @@
         </div>
     </footer>
 
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4l-8 8h5v8h6v-8h5z"/>
+        </svg>
+    </div>
+
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/264812075478?text=Hello%20Helena,%20I'm%20interested%20in%20Continuing%20Education%20Tutorial%20College.%20Please%20send%20me%20more%20information." target="_blank" class="whatsapp-float">
         <span class="tooltip">Chat with us on WhatsApp</span>
@@ -2296,6 +2355,24 @@
         // Mobile Menu Toggle
         function toggleMenu() {
             document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         }
 
         // Scroll Animation
